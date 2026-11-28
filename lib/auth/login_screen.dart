@@ -40,7 +40,14 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       _passC.clear();
       if (sesi.isCeo) {
-        await Navigator.pushReplacementNamed(context, '/ceo');
+        if (widget.deps.ceoPortalBuilder != null) {
+          await Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: widget.deps.ceoPortalBuilder!),
+          );
+        } else {
+          await Navigator.pushReplacementNamed(context, '/ceo');
+        }
       } else {
         await Navigator.pushReplacement(
           context,

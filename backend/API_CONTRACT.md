@@ -31,7 +31,9 @@ Cek `email` & `password` di tabel `pengguna`, sekaligus mengambil `id_perusahaan
     "email": "budi.tech@nexcorp.id",
     "role": "Manajer",
     "id_departemen": 1,
-    "id_perusahaan": 1
+    "id_perusahaan": 1,
+    "nama_departemen": "Engineering & Cloud",
+    "nama_pt": "PT NexCorp Digital Teknologi"
   }
 }
 ```
@@ -116,7 +118,7 @@ Mengambil rekap pemasukan, pengeluaran, laba bersih, dan valuasi aset tiap anak 
 
 ## 5. Pengajuan & Keputusan Approval (Dev 3 & Dev 4)
 
-- **`GET /approval`** — Ambil daftar pengajuan approval (bisa difilter `?status=Pending`).
+- **`GET /approval`** — Ambil daftar pengajuan approval (bisa difilter `?status=Pending` dan/atau `?id_pemohon=2`).
 - **`POST /approval`** — Manajer mengajukan approval baru.
 
 **Request Body (`POST /approval`):**
@@ -140,3 +142,12 @@ Mengambil rekap pemasukan, pengeluaran, laba bersih, dan valuasi aset tiap anak 
   "status_approval": "Approved"
 }
 ```
+
+---
+
+## 6. Detail Perusahaan untuk Portal CEO
+
+- **`GET /departemen`** — Ambil daftar departemen (filter opsional `?id_perusahaan=1`).
+- **`GET /milestone`** — Ambil tahapan/milestone proyek (filter opsional `?id_proyek=1`).
+- **`GET /laporan`** — Ambil laporan keuangan beserta nested array `transaksi` dari `detail_transaksi_kas` (filter opsional `?id_perusahaan=1`).
+- **`GET /aset`** — Ambil daftar aset perusahaan (filter opsional `?id_perusahaan=1`).

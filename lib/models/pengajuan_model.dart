@@ -54,14 +54,14 @@ class PengajuanModel {
 
   factory PengajuanModel.fromJson(Map<String, dynamic> json) {
     return PengajuanModel(
-      id: json['id'],
-      idProyek: json['id_proyek'],
-      idPemohon: json['id_pemohon'] ?? 0,
+      id: int.tryParse('${json['id'] ?? json['id_approval']}') ?? 0,
+      idProyek: int.tryParse('${json['id_proyek']}') ?? 0,
+      idPemohon: int.tryParse('${json['id_pemohon']}') ?? 0,
       namaProyek: json['nama_proyek'] ?? '',
       namaPt: json['nama_pt'] ?? '',
-      namaPemohon: json['nama_pemohon'] ?? '',
+      namaPemohon: json['nama_pemohon'] ?? json['pemohon'] ?? '',
       jenisPengajuan: json['jenis_pengajuan'] ?? '',
-      nominal: double.tryParse(json['nominal'].toString()) ?? 0.0,
+      nominal: double.tryParse('${json['nominal']}') ?? 0.0,
       catatan: json['catatan'] ?? '',
       statusApproval: json['status_approval'] ?? 'Pending',
     );

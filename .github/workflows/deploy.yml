@@ -1,0 +1,39 @@
+name: Deploy NexCorp Flutter Web to GitHub Pages
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Flutter Web (Live API)
+        run: >
+          flutter build web --release
+          --base-href "/NexCorp/"
+          --dart-define=USE_API=true
+          --dart-define=API_BASE_URL=https://nexcorp-api.vercel.app/api
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web

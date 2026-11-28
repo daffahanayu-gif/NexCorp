@@ -8,6 +8,7 @@ const ceoRoutes = require("./routes/ceoRoutes");
 const perusahaanRoutes = require("./routes/perusahaanRoutes");
 const proyekRoutes = require("./routes/proyekRoutes");
 const approvalRoutes = require("./routes/approvalRoutes");
+const detailRoutes = require("./routes/detailRoutes");
 
 const app = express();
 app.use(cors());
@@ -31,12 +32,17 @@ app.get("/api/health", async (req, res) => {
 
 // Mount semua routes
 app.use("/api", authRoutes);
+app.use("/api", detailRoutes);
 app.use("/api/ceo", ceoRoutes);
 app.use("/api/perusahaan", perusahaanRoutes);
 app.use("/api/proyek", proyekRoutes);
 app.use("/api/approval", approvalRoutes);
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () =>
-  console.log(`NexCorp API aktif di http://localhost:${PORT}`),
-);
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () =>
+    console.log(`NexCorp API aktif di http://localhost:${PORT}`),
+  );
+}
+
+module.exports = app;

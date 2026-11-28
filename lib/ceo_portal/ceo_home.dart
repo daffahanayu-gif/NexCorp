@@ -9,7 +9,8 @@ import 'ceo_dashboard_screen.dart';
 /// Kerangka Portal CEO: navigasi bawah antara Ringkasan dan Approval.
 class CeoHome extends StatefulWidget {
   final CeoRepository repo;
-  const CeoHome({super.key, required this.repo});
+  final AppDependencies? deps;
+  const CeoHome({super.key, required this.repo, this.deps});
 
   @override
   State<CeoHome> createState() => _CeoHomeState();
@@ -21,7 +22,9 @@ class _CeoHomeState extends State<CeoHome> {
   void _logout() {
     Navigator.pushAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (_) => LoginScreen(deps: AppDependencies.fromEnvironment())),
+      MaterialPageRoute(
+        builder: (_) => LoginScreen(deps: widget.deps ?? AppDependencies.fromEnvironment()),
+      ),
       (_) => false,
     );
   }

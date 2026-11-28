@@ -7,7 +7,7 @@ import '../models/milestone_model.dart';
 import '../models/proyek_model.dart';
 import '../services/ceo_repository.dart';
 import '../utils/format.dart';
-import 'widgets/muat_data.dart';
+import '../widgets/muat_data.dart';
 
 Color _warnaStatusProyek(String s) {
   switch (s) {

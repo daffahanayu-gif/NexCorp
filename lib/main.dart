@@ -3,15 +3,16 @@ import 'package:flutter/material.dart';
 import 'app_dependencies.dart';
 import 'auth/login_screen.dart';
 import 'ceo_portal/ceo_home.dart';
-import 'services/ceo_repository.dart';
 
 void main() => runApp(const HoldingCorpHubApp());
 
 class HoldingCorpHubApp extends StatelessWidget {
-  const HoldingCorpHubApp({super.key});
+  final AppDependencies? deps;
+  const HoldingCorpHubApp({super.key, this.deps});
 
   @override
   Widget build(BuildContext context) {
+    final appDeps = deps ?? AppDependencies.fromEnvironment();
     return MaterialApp(
       title: 'Holding Corp Hub',
       debugShowCheckedModeBanner: false,
@@ -20,13 +21,9 @@ class HoldingCorpHubApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1F5A6B)),
         scaffoldBackgroundColor: const Color(0xFFF5F7F8),
       ),
-      home: LoginScreen(deps: AppDependencies.fromEnvironment()),
+      home: LoginScreen(deps: appDeps),
       routes: {
-        '/ceo': (context) => CeoHome(
-              repo: const bool.fromEnvironment('USE_API')
-                  ? ApiCeoRepository()
-                  : DummyCeoRepository(),
-            ),
+        '/ceo': (context) => CeoHome(repo: appDeps.ceo, deps: appDeps),
       },
     );
   }

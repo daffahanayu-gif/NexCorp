@@ -71,6 +71,7 @@ class DummyManagerRepository implements ManagerRepository {
     _s.proyek.removeWhere((p) => p.id == idProyek);
     // ON DELETE CASCADE seperti di database
     _s.pengajuan.removeWhere((a) => a.idProyek == idProyek);
+    _s.milestone.removeWhere((m) => m.idProyek == idProyek);
   }
 
   @override
