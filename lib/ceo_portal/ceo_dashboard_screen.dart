@@ -7,7 +7,8 @@ import 'company_detail_screen.dart';
 
 class CeoDashboardScreen extends StatefulWidget {
   final CeoRepository repo;
-  const CeoDashboardScreen({super.key, required this.repo});
+  final VoidCallback? onKeluar;
+  const CeoDashboardScreen({super.key, required this.repo, this.onKeluar});
 
   @override
   State<CeoDashboardScreen> createState() => _CeoDashboardScreenState();
@@ -32,7 +33,17 @@ class _CeoDashboardScreenState extends State<CeoDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ringkasan Holding')),
+      appBar: AppBar(
+        title: const Text('Ringkasan Holding'),
+        actions: [
+          if (widget.onKeluar != null)
+            IconButton(
+              tooltip: 'Logout',
+              icon: const Icon(Icons.logout),
+              onPressed: widget.onKeluar,
+            ),
+        ],
+      ),
       body: FutureBuilder<List<PerusahaanModel>>(
         future: _future,
         builder: (context, snap) {

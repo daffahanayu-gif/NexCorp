@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'app_dependencies.dart';
+import 'auth/login_screen.dart';
 import 'ceo_portal/ceo_home.dart';
 import 'services/ceo_repository.dart';
 
@@ -18,8 +20,14 @@ class HoldingCorpHubApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1F5A6B)),
         scaffoldBackgroundColor: const Color(0xFFF5F7F8),
       ),
-      // Nanti ganti DummyCeoRepository() dengan ApiCeoRepository() saat API siap.
-      home: CeoHome(repo: DummyCeoRepository()),
+      home: LoginScreen(deps: AppDependencies.fromEnvironment()),
+      routes: {
+        '/ceo': (context) => CeoHome(
+              repo: const bool.fromEnvironment('USE_API')
+                  ? ApiCeoRepository()
+                  : DummyCeoRepository(),
+            ),
+      },
     );
   }
 }

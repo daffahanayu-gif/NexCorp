@@ -7,7 +7,8 @@ import '../utils/format.dart';
 /// CEO Approval Center: setujui atau tolak pengajuan yang berstatus Pending.
 class ApprovalCenterScreen extends StatefulWidget {
   final CeoRepository repo;
-  const ApprovalCenterScreen({super.key, required this.repo});
+  final VoidCallback? onKeluar;
+  const ApprovalCenterScreen({super.key, required this.repo, this.onKeluar});
 
   @override
   State<ApprovalCenterScreen> createState() => _ApprovalCenterScreenState();
@@ -73,7 +74,17 @@ class _ApprovalCenterScreenState extends State<ApprovalCenterScreen> {
     final pending = _items.where((p) => p.isPending).toList();
     final selesai = _items.where((p) => !p.isPending).toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('Approval')),
+      appBar: AppBar(
+        title: const Text('Approval'),
+        actions: [
+          if (widget.onKeluar != null)
+            IconButton(
+              tooltip: 'Logout',
+              icon: const Icon(Icons.logout),
+              onPressed: widget.onKeluar,
+            ),
+        ],
+      ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error

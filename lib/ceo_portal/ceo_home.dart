@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../app_dependencies.dart';
+import '../auth/login_screen.dart';
 import '../services/ceo_repository.dart';
 import 'approval_center_screen.dart';
 import 'ceo_dashboard_screen.dart';
@@ -16,14 +18,22 @@ class CeoHome extends StatefulWidget {
 class _CeoHomeState extends State<CeoHome> {
   int _tab = 0;
 
+  void _logout() {
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => LoginScreen(deps: AppDependencies.fromEnvironment())),
+      (_) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(
         index: _tab,
         children: [
-          CeoDashboardScreen(repo: widget.repo),
-          ApprovalCenterScreen(repo: widget.repo),
+          CeoDashboardScreen(repo: widget.repo, onKeluar: _logout),
+          ApprovalCenterScreen(repo: widget.repo, onKeluar: _logout),
         ],
       ),
       bottomNavigationBar: NavigationBar(
